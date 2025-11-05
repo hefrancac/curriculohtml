@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Henrique França - Currículo</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Adicionada importação do Google Fonts (Lato) */
+        @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap');
+
+        /* --- Reset e Box Model --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- Estilos Gerais --- */
+        body {
+            /* ALTERAÇÃO: Fonte e fundo */
+            font-family: 'Lato', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa; /* Fundo cinza claro */
+            color: #333; /* Texto principal um pouco mais suave */
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* --- Links --- */
+        a {
+            color: #007bff; /* Cor de destaque para links */
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- Header --- */
+        header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            background: #fff;
+            border-radius: 10px;
+            /* ALTERAÇÃO: Sombra mais suave */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        header .nome-contato {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            /* ALTERAÇÃO: Cor profissional */
+            color: #000000;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #555; /* Tom mais suave */
+            font-weight: 500;
+        }
+
+        .perfil-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 30px;
+            /* ALTERAÇÃO: Borda com cor de destaque */
+            border: 4px solid #000000;
+        }
+        
+        /* ALTERAÇÃO: Estilos para ícones e links no header */
+        .contato-header {
+            display: flex;
+            gap: 15px 25px; /* Mais espaço entre os itens */
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+
+        .contato-header span,
+        .contato-header a {
+            color: #555;
+            display: inline-flex; /* Alinha ícone e texto */
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .contato-header a:hover {
+            color: #000000;
+            text-decoration: none;
+        }
+
+        .contato-header i {
+            color: #000000; /* Cor de destaque para ícones */
+        }
+
+        /* --- Seções --- */
+        section {
+            background: #fff;
+            margin-top: 20px;
+            padding: 30px; /* Mais preenchimento interno */
+            border-radius: 8px;
+            /* ALTERAÇÃO: Sombra mais suave */
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        section h2 {
+            font-size: 1.8rem;
+            /* ALTERAÇÃO: Cor profissional e borda de destaque */
+            color: #000000;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #000000;
+        }
+
+        /* --- Perfil Profissional --- */
+        #perfil p {
+            text-align: justify;
+            color: #444;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        /* --- Formação Acadêmica --- */
+        .formacao-item {
+            margin-bottom: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            /* ALTERAÇÃO: Borda com cor de destaque */
+            border-left: 5px solid #000000;
+            border-radius: 5px;
+        }
+
+        .formacao-item h3 {
+            font-size: 1.3rem;
+            color: #000000;
+            margin-bottom: 5px;
+        }
+
+        .formacao-item p {
+            color: #555;
+            margin: 3px 0;
+        }
+
+        .formacao-item strong {
+            color: #333;
+        }
+
+        /* --- Experiência Profissional --- */
+        .experiencia-item {
+            margin-bottom: 20px;
+            padding: 20px;
+            background: #fdfdfd;
+            /* ALTERAÇÃO: Borda com cor de destaque */
+            border-left: 5px solid #000000;
+            border-radius: 5px;
+        }
+
+        .experiencia-item h3 {
+            font-size: 1.3rem;
+            color: #000000;
+            margin-bottom: 5px;
+        }
+
+        .experiencia-item p {
+            color: #555;
+            margin: 3px 0;
+        }
+
+        /* --- Habilidades Técnicas --- */
+        .habilidades-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 15px;
+        }
+
+        .habilidade-grupo h3 {
+            font-size: 1.2rem;
+            color: #000000;
+            margin-bottom: 10px;
+        }
+
+        .habilidades-container ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .habilidades-container li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            color: #444;
+        }
+
+        .habilidades-container li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            /* ALTERAÇÃO: Cor de destaque */
+            color: #000000;
+            font-weight: bold;
+        }
+
+        /* --- Competências --- */
+        .competencias-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .competencia-badge {
+            /* ALTERAÇÃO: Fundo sólido e profissional */
+            background: #000000;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            box-shadow: 0 3px 8px rgba(44, 62, 80, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .competencia-badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(44, 62, 80, 0.3);
+        }
+
+        /* --- Idiomas --- */
+        .idiomas-list {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .idioma-item {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 18px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+        }
+
+        .idioma-nome {
+            font-weight: 600;
+            color: #000000;
+        }
+
+        .idioma-nivel {
+            /* ALTERAÇÃO: Cor de destaque */
+            background: #000000;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* --- Contato --- */
+        #contato ul {
+            list-style: none;
+        }
+
+        #contato li {
+            padding: 10px 0;
+            color: #555;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        /* ALTERAÇÃO: Ícones na lista de contato */
+        #contato i {
+            color: #000000;
+            margin-right: 12px;
+            width: 20px; /* Garante alinhamento */
+            text-align: center;
+        }
+
+        #contato strong {
+            color: #000000;
+            margin-right: 8px;
+            min-width: 110px; /* Alinha os valores */
+            display: inline-block;
+        }
+        
+        #contato a {
+            color: #555;
+        }
+        
+        #contato a:hover {
+            color: #000000;
+        }
+
+        /* --- Footer --- */
+        footer {
+            /* ALTERAÇÃO: Cor profissional */
+            background: #000000;
+            color: #ecf0f1;
+            text-align: center;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 25px;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsividade (Ajustes finos) --- */
+        @media (min-width: 769px) {
+            header {
+                flex-direction: row;
+                justify-content: flex-start; /* Alinha à esquerda */
+                text-align: left;
+                gap: 30px;
+            }
+
+            header .nome-contato {
+                align-items: flex-start;
+            }
+            
+            .perfil-img {
+                margin-right: 0; /* Remove margem duplicada */
+            }
+
+            .contato-header {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .perfil-img {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .contato-header {
+                flex-direction: column;
+                align-items: center; /* Centraliza no mobile */
+                gap: 10px;
+            }
+
+            .habilidades-container {
+                grid-template-columns: 1fr;
+            }
+
+            .competencias-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            #contato strong {
+                min-width: auto; /* Remove alinhamento fixo no mobile */
+            }
+            
+            #contato li {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header>
+            <img src="https://i.imgur.com/gxuFbhN.jpeg" alt="Foto de Perfil de Henrique França" class="perfil-img">
+            <div class="nome-contato">
+                <h1>Henrique França</h1>
+                <p>Desenvolvedor em Formação</p>
+                
+                <div class="contato-header">
+                    <span><i class="fa-solid fa-phone"></i> (31) 9-9419-9301</span>
+                    <a href="mailto:henriquefrancacampolina@gmail.com"><i class="fa-solid fa-envelope"></i> henriquefrancacampolina@gmail.com</a>
+                    <a href="https://github.com/henriquefranca25" target="_blank"><i class="fa-brands fa-github"></i> henriquefranca25</a>
+                </div>
+            </div>
+        </header>
+
+        <section id="perfil">
+            <h2>Perfil Profissional</h2>
+            <p>
+                Estudante de Ciências da Computação apaixonado por tecnologia e desenvolvimento de software. 
+                Busco uma oportunidade como estagiário ou desenvolvedor júnior na área de tecnologia, onde 
+                possa aplicar meus conhecimentos em desenvolvimento de software, banco de dados e engenharia 
+                de software, contribuindo para projetos inovadores e adquirindo experiência prática. Possuo 
+                habilidades em programação orientada a objetos, estruturas de dados e desenvolvimento web, 
+                além de forte capacidade de aprendizado rápido e trabalho em equipe.
+            </p>
+        </section>
+
+        <section id="formacao">
+            <h2>Formação Acadêmica</h2>
+            <div class="formacao-item">
+                <h3>Bacharelado em Ciência da Computação</h3>
+                <p><strong>Instituição:</strong> Centro Universitário Dom Helder</p>
+                <p><strong>Período:</strong> 2º Período (Matutino) - Cursando</p>
+                <p><strong>Previsão de Conclusão:</strong> 2029</p>
+            </div>
+            <div class="formacao-item">
+                <h3>Ensino Médio Completo</h3>
+                <p><strong>Instituição:</strong> Colégio Rutherford</p>
+                <p><strong>Localização:</strong> Sete Lagoas, MG</p>
+                <p><strong>Ano de Conclusão:</strong> 2023</p>
+            </div>
+        </section>
+
+        <section id="experiencia">
+            <h2>Experiência Profissional</h2>
+            <div class="experiencia-item">
+                <h3>Estudante de Ciências da Computação</h3>
+                <p><strong>Centro Universitário Dom Helder</strong> | 2024 - Presente</p>
+                <p>
+                    Desenvolvimento de projetos acadêmicos em diversas linguagens de programação, 
+                    incluindo Java, C/C++ e Python. Participação em trabalhos em equipe focados em 
+                    resolução de problemas e desenvolvimento de aplicações web.
+                </p>
+            </div>
+            <div class="experiencia-item">
+                <h3>Projetos Pessoais</h3>
+                <p><strong>Desenvolvimento Autônomo</strong> | 2023 - Presente</p>
+                <p>
+                    Criação de aplicações web utilizando HTML, CSS e JavaScript. Desenvolvimento de 
+                    algoritmos e estruturas de dados. Estudo contínuo de frameworks modernos e boas 
+                    práticas de desenvolvimento de software.
+                </p>
+            </div>
+        </section>
+
+        <section id="habilidades">
+            <h2>Habilidades Técnicas</h2>
+            <div class="habilidades-container">
+                <div class="habilidade-grupo">
+                    <h3>Linguagens de Programação</h3>
+                    <ul>
+                        <li>Java</li>
+                        <li>C/C++</li>
+                        <li>Python</li>
+                        <li>HTML5</li>
+                        <li>CSS3</li>
+                    </ul>
+                </div>
+                <div class="habilidade-grupo">
+                    <h3>Conceitos e Tecnologias</h3>
+                    <ul>
+                        <li>POO</li>
+                        <li>Estruturas de Dados</li>
+                        <li>SQL</li>
+                        <li>Desenvolvimento Back-end</li>
+                        <li>Desenvolvimento Front-End</li>
+                    </ul>
+                </div>
+                <div class="habilidade-grupo">
+                    <h3>Ferramentas</h3>
+                    <ul>
+                        <li>VS Code</li>
+                        <li>Sistemas Operacionais</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="competencias">
+            <h2>Competências Pessoais</h2>
+            <div class="competencias-grid">
+                <div class="competencia-badge">Raciocínio Lógico</div>
+                <div class="competencia-badge">Resolução de Problemas</div>
+                <div class="competencia-badge">Aprendizado Rápido</div>
+                <div class="competencia-badge">Proatividade</div>
+                <div class="competencia-badge">Trabalho em Equipe</div>
+                <div class="competencia-badge">Boa Comunicação</div>
+                <div class="competencia-badge">Criatividade</div>
+                <div class="competencia-badge">Liderança</div>
+                <div class="competencia-badge">Organização</div>
+            </div>
+        </section>
+
+        <section id="idiomas">
+            <h2>Idiomas</h2>
+            <div class="idiomas-list">
+                <div class="idioma-item">
+                    <span class="idioma-nome">🇧🇷 Português</span>
+                    <span class="idioma-nivel">Nativo</span>
+                </div>
+                <div class="idioma-item">
+                    <span class="idioma-nome">🇺🇸 Inglês</span>
+                    <span class="idioma-nivel">Avançado</span>
+                </div>
+                <div class="idioma-item">
+                    <span class="idioma-nome">🇪🇸 Espanhol</span>
+                    <span class="idioma-nivel">Básico</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato">
+            <h2>Informações de Contato</h2>
+            <ul>
+                <li>
+                    <strong><i class="fa-solid fa-envelope"></i> E-mail:</strong> 
+                    <a href="mailto:henriquefrancacampolina@gmail.com">henriquefrancacampolina@gmail.com</a>
+                </li>
+                <li>
+                    <strong><i class="fa-solid fa-phone"></i> Telefone:</strong> 
+                    (31) 9-9419-9301
+                </li>
+                <li>
+                    <strong><i class="fa-solid fa-location-dot"></i> Localização:</strong> 
+                    Belo Horizonte, Minas Gerais, Brasil
+                </li>
+                <li>
+                    <strong><i class="fa-brands fa-linkedin"></i> LinkedIn:</strong> 
+                    <a href="https://www.linkedin.com/in/henriquebrunofrancacampolina/" target="_blank">linkedin.com/in/henriquebrunofrancacampolina</a>
+                </li>
+                <li>
+                    <strong><i class="fa-brands fa-github"></i> GitHub:</strong> 
+                    <a href="https://github.com/henriquefranca25" target="_blank">github.com/henriquefranca25</a>
+                </li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>© 2025 Henrique França - Todos os direitos reservados.</p>
+            <p>Currículo desenvolvido com HTML5 e CSS3</p>
+        </footer>
+    </main>
+</body>
+</html>
